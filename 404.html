@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page moved — Men at Birth</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#111; color:#eee; font:17px/1.6 Georgia, serif; padding:2rem; }
+  .box { max-width:34rem; }
+  h1 { font-size:1.6rem; font-weight:normal; margin:0 0 1rem; color:#fff; }
+  p { margin:0 0 1rem; color:#bbb; }
+  a { color:#8fd3ff; }
+  ul { margin:0; padding-left:1.2rem; }
+  li { margin:.25rem 0; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>That page has moved</h1>
+  <p id="moved" hidden>Taking you to it now…</p>
+  <p>The address you followed is from an older version of this site. The book, the guide and the course are all still here:</p>
+  <ul>
+    <li><a href="/">Men at Birth — the front page</a></li>
+    <li><a href="/guide.html">The free guide</a></li>
+    <li><a href="/blog.html">Writing and blog</a></li>
+    <li><a href="/course.html">The course</a></li>
+  </ul>
+</div>
+<script>
+/* Old addresses -> where they live now. Exact-path matching only, so a typo
+   is never silently sent somewhere else. */
+(function () {
+  var moves = {
+    "/about": "/", "/about.html": "/",
+    "/podcast": "/", "/podcast.html": "/",
+    "/contact": "/", "/contact.html": "/",
+    "/home": "/", "/index.php": "/",
+    "/blog/": "/blog.html",
+    "/shop": "/course.html", "/shop.html": "/course.html",
+    "/courses": "/course.html", "/courses.html": "/course.html",
+    "/course": "/course.html",
+    "/press": "/press.html",
+    "/privacy": "/privacy.html",
+    "/guide": "/guide.html",
+    "/caesarean": "/caesarean.html",
+    "/first-days": "/first-days.html",
+    "/caesarean-section": "/caesarean.html",
+    "/first-days-at-home": "/first-days.html"
+  };
+  var path = location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  var target = moves[path];
+  if (target) {
+    document.getElementById("moved").hidden = false;
+    location.replace(target);
+  }
+})();
+</script>
+</body>
+</html>
